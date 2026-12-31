@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YallaVamos 2030 — Guide Voyage IA · Maroc, Espagne, Portugal</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        maRed: '#C1272D',
+                        maGreen: '#006233',
+                        esRed: '#AA151B',
+                        esGold: '#F1BF00',
+                        ptGreen: '#006600',
+                        ptRed: '#FF0000',
+                        darkBg: '#0B1120',
+                        cardBg: '#131C31',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0B1120;
+            color: #F8FAFC;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Gradient tri-pays subtil */
+        .tri-gradient-border {
+            background: linear-gradient(90deg, #C1272D 0%, #006233 33%, #F1BF00 66%, #006600 100%);
+        }
+        .tri-gradient-text {
+            background: linear-gradient(90deg, #F8FAFC 0%, #F1BF00 50%, #34D399 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B1120;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E293B;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.25s ease-out forwards;
+        }
+        .tab-active {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(241, 191, 0, 0.12));
+            color: #34D399;
+            border-color: rgba(52, 211, 153, 0.35);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col md:flex-row overflow-x-hidden">
+
+    <!-- Barre de couleur supérieure (Identité Maroc / Espagne / Portugal) -->
+    <div class="fixed top-0 left-0 right-0 h-1 tri-gradient-border z-50"></div>
+
+    <!-- SIDEBAR DESKTOP -->
+    <aside class="hidden md:flex md:flex-col md:w-64 lg:w-72 bg-[#0F172A]/90 border-r border-slate-800/80 min-h-screen sticky top-0 pt-6 pb-5 px-4 shrink-0">
+        <!-- Logo -->
+        <div class="flex items-center gap-3 px-2 mb-8">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 via-amber-400 to-rose-600 flex items-center justify-center shadow-lg shadow-emerald-900/30">
+                <i data-lucide="compass" class="w-6 h-6 text-slate-950 stroke-[2.5]"></i>
+            </div>
+            <div>
+                <h1 class="text-lg font-extrabold tracking-tight text-white">YallaVamos <span class="text-amber-400">2030</span></h1>
+                <p class="text-[10px] text-slate-400 font-medium leading-tight">Guide Voyage IA · 🇲🇦 🇪🇸 🇵🇹</p>
+            </div>
+        </div>
+
+        <!-- Navigation Desktop -->
+        <nav class="flex-1 space-y-1.5" aria-label="Navigation principale">
+            <button onclick="switchTab('chat')" data-tab="chat" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium border border-transparent text-slate-300 hover:bg-slate-800/70 transition">
+                <i data-lucide="sparkles" class="w-5 h-5"></i>
+                <span>Copilote IA</span>
+            </button>
+            <button onclick="switchTab('cities')" data-tab="cities" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium border border-transparent text-slate-300 hover:bg-slate-800/70 transition">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                <span>Villes Hôtes</span>
+            </button>
+            <button onclick="switchTab('translate')" data-tab="translate" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium border border-transparent text-slate-300 hover:bg-slate-800/70 transition">
+                <i data-lucide="languages" class="w-5 h-5"></i>
+                <span>Traducteur Express</span>
+            </button>
+            <button onclick="switchTab('budget')" data-tab="budget" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium border border-transparent text-slate-300 hover:bg-slate-800/70 transition">
+                <i data-lucide="calculator" class="w-5 h-5"></i>
+                <span>Budget Tri-Pays</span>
+            </button>
+            <button onclick="switchTab('checklist')" data-tab="checklist" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium border border-transparent text-slate-300 hover:bg-slate-800/70 transition">
+                <i data-lucide="clipboard-check" class="w-5 h-5"></i>
+                <span>Checklist & Frontières</span>
+            </button>
+            <button onclick="switchTab('schedule')" data-tab="schedule" class="nav-btn w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-medium border border-transparent text-slate-300 hover:bg-slate-800/70 transition">
+                <span class="flex items-center gap-3">
+                    <i data-lucide="calendar-days" class="w-5 h-5"></i>
+                    <span>Calendrier & Fan-Zones</span>
+                </span>
+                <span id="sidebar-itinerary-badge" class="hidden px-2 py-0.5 rounded-full bg-emerald-500 text-slate-950 text-[10px] font-extrabold">0</span>
+            </button>
+            <button onclick="switchTab('offers')" data-tab="offers" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium border border-transparent text-slate-300 hover:bg-slate-800/70 transition">
+                <i data-lucide="crown" class="w-5 h-5 text-amber-400"></i>
+                <span>Offres & Pass 2030</span>
+            </button>
+        </nav>
+
+        <!-- Badge Pass Supporter Status -->
+        <div id="sidebar-pass-card" class="mt-6 p-4 rounded-2xl bg-gradient-to-br from-slate-800/90 to-slate-900 border border-slate-700/70">
+            <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Mode Gratuit</span>
+                <i data-lucide="zap" class="w-4 h-4 text-amber-400"></i>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed mb-3">Débloquez les itinéraires IA illimités, les alertes vols et le mode hors-ligne.</p>
+            <button onclick="switchTab('offers')" class="w-full py-2 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold text-xs transition shadow-md shadow-amber-500/10">
+                Passer au Pass 2030
+            </button>
+        </div>
+    </aside>
+
+    <!-- HEADER MOBILE -->
+    <header class="md:hidden sticky top-0 z-40 bg-[#0B1120]/95 backdrop-blur-md border-b border-slate-800/80 px-4 pt-3 pb-3 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 via-amber-400 to-rose-600 flex items-center justify-center">
+                <i data-lucide="compass" class="w-5 h-5 text-slate-950 stroke-[2.5]"></i>
+            </div>
+            <div>
+                <h1 class="text-base font-extrabold text-white leading-tight">YallaVamos <span class="text-amber-400">2030</span></h1>
+                <p class="text-[10px] text-slate-400">Guide Voyage IA · Maroc, Espagne, Portugal</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-2">
+            <button onclick="switchTab('schedule')" id="mobile-itinerary-badge" class="px-2.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-semibold flex items-center gap-1.5">
+                <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
+                <span id="mobile-itinerary-count">0</span>
+            </button>
+            <button onclick="switchTab('offers')" id="mobile-pass-badge" class="px-3 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300 text-xs font-semibold flex items-center gap-1.5">
+                <i data-lucide="crown" class="w-3.5 h-3.5"></i>
+                <span>Pass</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="flex-1 w-full max-w-6xl mx-auto px-4 md:px-8 pt-4 md:pt-8 pb-24 md:pb-10">
+
+        <!-- ========================================= -->
+        <!-- ONGLET 1 : COPILOTE IA (ACCUEIL)          -->
+        <!-- ========================================= -->
+        <section id="tab-chat" class="tab-panel animate-fade-in-up">
+            <div class="mb-5">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-medium mb-3">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    Assistant intelligent Tri-Pays • Simulation Interactive
+                </div>
+                <h2 class="text-2xl md:text-3xl font-extrabold text-white tracking-tight">Planifiez votre Coupe du Monde <span class="tri-gradient-text">sans stress</span></h2>
+                <p class="text-sm text-slate-400 mt-1.5 max-w-2xl">Posez une question sur les trajets entre le Maroc, l'Espagne et le Portugal, les hébergements près des stades, le budget ou la connectivité eSIM.</p>
+            </div>
+
+            <!-- Conteneur du Chat -->
+            <div class="bg-[#11192C] border border-slate-800/90 rounded-3xl overflow-hidden shadow-2xl flex flex-col h-[560px] md:h-[580px]">
+                <!-- Barre supérieure du chat -->
+                <div class="px-5 py-3.5 bg-slate-900/80 border-b border-slate-800/80 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center">
+                            <i data-lucide="bot" class="w-4 h-4 text-slate-950"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-semibold text-white">Copilote YallaVamos IA</p>
+                            <p class="text-[11px] text-emerald-400">En ligne • Connaît les 3 pays hôtes</p>
+                        </div>
+                    </div>
+                    <button onclick="resetChat()" class="text-xs text-slate-400 hover:text-white flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-slate-800 transition">
+                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                        <span class="hidden sm:inline">Réinitialiser</span>
+                    </button>
+                </div>
+
+                <!-- Zone des messages -->
+                <div id="chat-messages" class="flex-1 overflow-y-auto p-4 md:p-5 space-y-4">
+                    <!-- Message de bienvenue injecté par JS -->
+                </div>
+
+                <!-- Suggestions rapides -->
+                <div class="px-4 pt-2 pb-2 bg-slate-900/50 border-t border-slate-800/60 flex gap-2 overflow-x-auto no-scrollbar">
+                    <button onclick="sendQuickPrompt('Itinéraire Madrid → Casablanca')" class="shrink-0 text-xs px-3 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+                        ✈️ Itinéraire Madrid → Casablanca
+                    </button>
+                    <button onclick="sendQuickPrompt('Où dormir près du stade à Lisbonne ?')" class="shrink-0 text-xs px-3 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+                        🏨 Hôtels stade Lisbonne
+                    </button>
+                    <button onclick="sendQuickPrompt('Quel budget prévoir pour 5 jours ?')" class="shrink-0 text-xs px-3 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+                        💶 Budget 5 jours
+                    </button>
+                    <button onclick="sendQuickPrompt('Forfait eSIM Maroc + Europe')" class="shrink-0 text-xs px-3 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+                        📶 Forfait eSIM Maroc + Europe
+                    </button>
+                </div>
+
+                <!-- Formulaire de saisie -->
+                <form id="chat-form" onsubmit="handleChatSubmit(event)" class="p-3 md:p-4 bg-slate-900/90 border-t border-slate-800/80 flex items-center gap-2.5">
+                    <input
+                        id="chat-input"
+                        type="text"
+                        placeholder="Ex: Comment aller de Tanger à Séville ? Ou hôtel à Marrakech..."
+                        class="flex-1 bg-slate-950/90 border border-slate-700/80 focus:border-emerald-500 rounded-2xl px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition"
+                        autocomplete="off"
+                    />
+                    <button type="submit" class="px-4 md:px-5 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm flex items-center gap-2 transition shrink-0 shadow-lg shadow-emerald-900/20">
+                        <span class="hidden sm:inline">Envoyer</span>
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ========================================= -->
+        <!-- ONGLET 2 : VILLES HÔTES                   -->
+        <!-- ========================================= -->
+        <section id="tab-cities" class="tab-panel hidden animate-fade-in-up">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+                <div>
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-white tracking-tight">Villes Hôtes <span class="text-amber-400">2030</span></h2>
+                    <p class="text-sm text-slate-400 mt-1">Explorez les 9 destinations phares entre le Maroc, l'Espagne et le Portugal.</p>
+                </div>
+                <!-- Filtres par pays -->
+                <div class="flex flex-wrap gap-2" id="country-filters">
+                    <button onclick="filterCities('Tous')" data-country="Tous" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-500 text-slate-950 transition">Tous (9)</button>
+                    <button onclick="filterCities('Maroc')" data-country="Maroc" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition">🇲🇦 Maroc</button>
+                    <button onclick="filterCities('Espagne')" data-country="Espagne" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition">🇪🇸 Espagne</button>
+                    <button onclick="filterCities('Portugal')" data-country="Portugal" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition">🇵🇹 Portugal</button>
+                </div>
+            </div>
+
+            <!-- Grille des villes -->
+            <div id="cities-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
+                <!-- Cartes injectées par JS -->
+            </div>
+        </section>
+
+        <!-- ========================================= -->
+        <!-- ONGLET 3 : TRADUCTEUR EXPRESS             -->
+        <!-- ========================================= -->
+        <section id="tab-translate" class="tab-panel hidden animate-fade-in-up">
+            <div class="mb-6">
+                <h2 class="text-2xl md:text-3xl font-extrabold text-white tracking-tight">Traducteur <span class="text-emerald-400">Express</span></h2>
+                <p class="text-sm text-slate-400 mt-1">Phrases essentielles avec prononciation phonétique pour naviguer sans barrière de la langue.</p>
+            </div>
+
+            <!-- Contrôles Langue & Catégorie -->
+            <div class="bg-[#11192C] border border-slate-800 rounded-3xl p-4 md:p-6 mb-6 space-y-5">
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5">1. Langue cible</p>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="lang-selector">
+                        <button onclick="setLanguage('es')" data-lang="es" class="lang-btn p-3 rounded-2xl border border-amber-400/50 bg-amber-400/10 text-amber-300 text-sm font-semibold flex items-center justify-center gap-2 transition">
+                            🇪🇸 Espagnol
+                        </button>
+                        <button onclick="setLanguage('pt')" data-lang="pt" class="lang-btn p-3 rounded-2xl border border-slate-700 bg-slate-800/70 text-slate-300 text-sm font-semibold flex items-center justify-center gap-2 hover:bg-slate-800 transition">
+                            🇵🇹 Portugais
+                        </button>
+                        <button onclick="setLanguage('ma')" data-lang="ma" class="lang-btn p-3 rounded-2xl border border-slate-700 bg-slate-800/70 text-slate-300 text-sm font-semibold flex items-center justify-center gap-2 hover:bg-slate-800 transition">
+                            🇲🇦 Darija / Arabe
+                        </button>
+                        <button onclick="setLanguage('en')" data-lang="en" class="lang-btn p-3 rounded-2xl border border-slate-700 bg-slate-800/70 text-slate-300 text-sm font-semibold flex items-center justify-center gap-2 hover:bg-slate-800 transition">
+                            🇬🇧 Anglais
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5">2. Catégorie</p>
+                    <div class="flex flex-wrap gap-2" id="cat-selector">
+                        <button onclick="setCategory('stade')" data-cat="stade" class="cat-btn px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-500 text-slate-950 transition">
+                            🏟️ Stade & Billets
+                        </button>
+                        <button onclick="setCategory('transport')" data-cat="transport" class="cat-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 transition">
+                            🚕 Transport
+                        </button>
+                        <button onclick="setCategory('restaurant')" data-cat="restaurant" class="cat-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 transition">
+                            🍽️ Restaurant
+                        </button>
+                        <button onclick="setCategory('urgences')" data-cat="urgences" class="cat-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 transition">
+                            🚑 Urgences
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Liste des phrases -->
+            <div id="phrases-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Phrases injectées par JS -->
+            </div>
+        </section>
+
+        <!-- ========================================= -->
+        <!-- ONGLET 4 : SIMULATEUR BUDGET TRI-PAYS     -->
+        <!-- ========================================= -->
+        <section id="tab-budget" class="tab-panel hidden animate-fade-in-up">
+            <div class="mb-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-semibold mb-2">
+                    <i data-lucide="calculator" class="w-3.5 h-3.5"></i>
+                    Calculateur Interactif
+                </div>
+                <h2 class="text-2xl md:text-3xl font-extrabold text-white tracking-tight">Simulateur de Budget <span class="text-emerald-400">Tri-Pays</span></h2>
+                <p class="text-sm text-slate-400 mt-1">Estimez le coût réel de votre séjour entre le Maroc, l'Espagne et le Portugal selon votre style de voyage.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-5">
+                <!-- Paramètres (Gauche) -->
+                <div class="lg:col-span-3 bg-[#11192C] border border-slate-800 rounded-3xl p-5 md:p-6 space-y-6">
+                    <!-- Durée & Voyageurs -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <label for="budget-days" class="text-xs font-semibold uppercase tracking-wider text-slate-400">Durée du séjour</label>
+                                <span id="budget-days-label" class="text-sm font-bold text-emerald-400">7 jours</span>
+                            </div>
+                            <input id="budget-days" type="range" min="3" max="21" value="7" oninput="calculateBudget()" class="w-full accent-emerald-500 cursor-pointer" />
+                            <div class="flex justify-between text-[10px] text-slate-500 mt-1">
+                                <span>3 j</span>
+                                <span>12 j</span>
+                                <span>21 j</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <label for="budget-travelers" class="text-xs font-semibold uppercase tracking-wider text-slate-400">Voyageurs</label>
+                                <span id="budget-travelers-label" class="text-sm font-bold text-amber-400">2 pers.</span>
+                            </div>
+                            <input id="budget-travelers" type="range" min="1" max="8" value="2" oninput="calculateBudget()" class="w-full accent-amber-400 cursor-pointer" />
+                            <div class="flex justify-between text-[10px] text-slate-500 mt-1">
+                                <span>1</span>
+                                <span>4</span>
+                                <span>8</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Niveau de confort -->
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5">Niveau de confort</p>
+                        <div class="grid grid-cols-3 gap-2.5">
+                            <button onclick="setComfort('routard')" data-comfort="routard" class="comfort-btn p-3 rounded-2xl border border-slate-700 bg-slate-800/70 text-slate-300 text-xs sm:text-sm font-semibold transition">
+                                🎒 Routard
+                            </button>
+                            <button onclick="setComfort('standard')" data-comfort="standard" class="comfort-btn p-3 rounded-2xl border border-emerald-500/50 bg-emerald-500/15 text-emerald-300 text-xs sm:text-sm font-semibold transition">
+                                ⭐ Standard
+                            </button>
+                            <button onclick="setComfort('confort')" data-comfort="confort" class="comfort-btn p-3 rounded-2xl border border-slate-700 bg-slate-800/70 text-slate-300 text-xs sm:text-sm font-semibold transition">
+                                💎 Confort
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Pays visités -->
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5">Pays inclus dans votre voyage</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            <label class="flex items-center gap-3 p-3.5 rounded-2xl border border-slate-700 bg-slate-800/60 cursor-pointer hover:border-emerald-500/40 transition">
+                                <input type="checkbox" id="country-ma" checked onchange="calculateBudget()" class="w-4 h-4 accent-emerald-500 rounded" />
+                                <div>
+                                    <span class="text-sm font-bold text-white block">🇲🇦 Maroc</span>
+                                    <span class="text-[10px] text-slate-400">Coût modéré</span>
+                                </div>
+                            </label>
+                            <label class="flex items-center gap-3 p-3.5 rounded-2xl border border-slate-700 bg-slate-800/60 cursor-pointer hover:border-amber-400/40 transition">
+                                <input type="checkbox" id="country-es" checked onchange="calculateBudget()" class="w-4 h-4 accent-emerald-500 rounded" />
+                                <div>
+                                    <span class="text-sm font-bold text-white block">🇪🇸 Espagne</span>
+                                    <span class="text-[10px] text-slate-400">Coût élevé</span>
+                                </div>
+                            </label>
+                            <label class="flex items-center gap-3 p-3.5 rounded-2xl border border-slate-700 bg-slate-800/60 cursor-pointer hover:border-emerald-500/40 transition">
+                                <input type="checkbox" id="country-pt" onchange="calculateBudget()" class="w-4 h-4 accent-emerald-500 rounded" />
+                                <div>
+                                    <span class="text-sm font-bold text-white block">🇵🇹 Portugal</span>
+                                    <span class="text-[10px] text-slate-400">Coût intermédiaire</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800 text-[11px] text-slate-400 leading-relaxed flex items-start gap-2.5">
+                        <i data-lucide="info" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+                        <span>Les montants affichés sont des <strong>estimations indicatives</strong> basées sur les tarifs moyens hors forte spéculation de dernière minute. Réserver tôt permet d'économiser jusqu'à 35%.</span>
+                    </div>
+                </div>
+
+                <!-- Résumé & Détail (Droite) -->
+                <div class="lg:col-span-2 bg-gradient-to-br from-[#162138] to-[#0F172A] border border-emerald-500/30 rounded-3xl p-5 md:p-6 flex flex-col justify-between shadow-2xl">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Budget total estimé</p>
+                        <div class="flex items-baseline gap-2 mt-1">
+                            <span id="budget-total" class="text-3xl md:text-4xl font-extrabold text-white">0 €</span>
+                            <span id="budget-per-person" class="text-xs font-semibold text-emerald-400">(0 € / pers.)</span>
+                        </div>
+
+                        <div id="budget-breakdown" class="mt-5 space-y-3 text-sm">
+                            <!-- Détail injecté par JS -->
+                        </div>
+                    </div>
+
+                    <div class="mt-6 space-y-2">
+                        <button onclick="openAffiliate('Vols & Trains Tri-Pays', 'Skyscanner / Omio')" class="w-full py-2.5 px-4 rounded-xl bg-sky-500/20 hover:bg-sky-500 text-sky-300 hover:text-slate-950 border border-sky-500/40 text-xs font-bold transition flex items-center justify-center gap-2">
+                            <i data-lucide="plane-takeoff" class="w-4 h-4"></i>
+                            Comparer les vols & trains
+                        </button>
+                        <button onclick="openAffiliate('Hôtels & Riads', 'Booking')" class="w-full py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition flex items-center justify-center gap-2">
+                            <i data-lucide="bed-double" class="w-4 h-4"></i>
+                            Réserver au meilleur tarif
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================= -->
+        <!-- ONGLET 5 : CHECKLIST & INFOS FRONTIÈRES   -->
+        <!-- ========================================= -->
+        <section id="tab-checklist" class="tab-panel hidden animate-fade-in-up">
+            <div class="mb-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-300 text-xs font-semibold mb-2">
+                    <i data-lucide="passport" class="w-3.5 h-3.5"></i>
+                    Europe (Schengen) ↔ Maroc
+                </div>
+                <h2 class="text-2xl md:text-3xl font-extrabold text-white tracking-tight">Checklist Pratique & <span class="text-sky-400">Infos Frontières</span></h2>
+                <p class="text-sm text-slate-400 mt-1">Ne rien oublier pour traverser sereinement entre l'Espagne, le Portugal et le Maroc.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                <!-- Checklist Interactive -->
+                <div class="lg:col-span-2 bg-[#11192C] border border-slate-800 rounded-3xl p-5 md:p-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="font-bold text-white text-base">Ma liste de départ</h3>
+                        <span id="checklist-progress-text" class="text-xs font-bold text-emerald-400">0 / 7 validés</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden mb-5">
+                        <div id="checklist-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-amber-400 transition-all duration-300" style="width: 0%"></div>
+                    </div>
+
+                    <div id="checklist-items" class="space-y-2.5">
+                        <!-- Items injectés par JS -->
+                    </div>
+                </div>
+
+                <!-- Convertisseur EUR <-> MAD & Infos clés -->
+                <div class="space-y-5">
+                    <!-- Convertisseur -->
+                    <div class="bg-[#11192C] border border-slate-800 rounded-3xl p-5">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-bold text-white text-base flex items-center gap-2">
+                                <i data-lucide="arrow-left-right" class="w-4 h-4 text-amber-400"></i>
+                                Convertisseur EUR ↔ MAD
+                            </h3>
+                            <span class="text-[10px] text-slate-400">1 € ≈ 10,80 DH</span>
+                        </div>
+                        <div class="space-y-3">
+                            <div>
+                                <label for="conv-eur" class="text-[11px] font-semibold text-slate-400 block mb-1">Euros (€) — Espagne / Portugal</label>
+                                <input id="conv-eur" type="number" min="0" value="100" oninput="convertCurrency('eur')" class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm font-bold text-white outline-none" />
+                            </div>
+                            <div>
+                                <label for="conv-mad" class="text-[11px] font-semibold text-slate-400 block mb-1">Dirhams (MAD) — Maroc</label>
+                                <input id="conv-mad" type="number" min="0" value="1080" oninput="convertCurrency('mad')" class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm font-bold text-white outline-none" />
+                            </div>
+                        </div>
+                        <p class="text-[10px] text-slate-500 mt-3">Taux indicatif. Privilégiez les cartes sans frais à l'étranger ou les bureaux agréés en ville.</p>
+                    </div>
+
+                    <!-- Rappel express frontières -->
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-5 space-y-3 text-xs text-slate-300">
+                        <h4 class="font-bold text-white text-sm flex items-center gap-2">
+                            <i data-lucide="shield-alert" class="w-4 h-4 text-emerald-400"></i>
+                            Points d'attention
+                        </h4>
+                        <p>• <strong>Passeport obligatoire</strong> pour entrer au Maroc (validité min. 6 mois recommandée).</p>
+                        <p>• <strong>Espace Schengen :</strong> l'Espagne et le Portugal partagent le même visa/zone de libre circulation.</p>
+                        <p>• <strong>Data mobile :</strong> désactivez l'itinérance classique avant d'atterrir au Maroc ou d'embarquer sur le ferry.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================= -->
+        <!-- ONGLET 6 : CALENDRIER & FAN-ZONES         -->
+        <!-- ========================================= -->
+        <section id="tab-schedule" class="tab-panel hidden animate-fade-in-up">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-xs font-semibold mb-2">
+                        <i data-lucide="calendar-days" class="w-3.5 h-3.5"></i>
+                        Aperçu Interactif (Exemples)
+                    </div>
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-white tracking-tight">Calendrier Matchs & <span class="text-amber-400">Fan-Zones</span></h2>
+                    <p class="text-sm text-slate-400 mt-1">Ajoutez des matchs et ambiances fan-zones à votre itinéraire sauvegardé.</p>
+                </div>
+
+                <!-- Filtres -->
+                <div class="flex flex-wrap gap-2" id="schedule-filters">
+                    <button onclick="filterSchedule('Tous')" data-sfilter="Tous" class="sfilter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-500 text-slate-950 transition">Tous</button>
+                    <button onclick="filterSchedule('Maroc')" data-sfilter="Maroc" class="sfilter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 transition">🇲🇦 Maroc</button>
+                    <button onclick="filterSchedule('Espagne')" data-sfilter="Espagne" class="sfilter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 transition">🇪🇸 Espagne</button>
+                    <button onclick="filterSchedule('Portugal')" data-sfilter="Portugal" class="sfilter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 transition">🇵🇹 Portugal</button>
+                </div>
+            </div>
+
+            <!-- Liste des matchs -->
+            <div id="schedule-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Cartes injectées par JS -->
+            </div>
+        </section>
+
+        <!-- ========================================= -->
+        <!-- ONGLET 7 : OFFRES & PASS 2030             -->
+        <!-- ========================================= -->
+        <section id="tab-offers" class="tab-panel hidden animate-fade-in-up">
+            <div class="mb-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-xs font-semibold mb-2">
+                    <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
+                    Modèle économique & Affiliation
+                </div>
+                <h2 class="text-2xl md:text-3xl font-extrabold text-white tracking-tight">Offres Partenaires & <span class="text-amber-400">Pass Supporter 2030</span></h2>
+                <p class="text-sm text-slate-400 mt-1">Réservez au meilleur prix via nos partenaires vérifiés ou activez le Pass Premium pour une expérience sans limite.</p>
+            </div>
+
+            <!-- Hub d'affiliation (4 cartes) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                <div class="bg-[#11192C] border border-slate-800 rounded-2xl p-5 flex flex-col justify-between hover:border-emerald-500/40 transition">
+                    <div>
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-3">
+                            <i data-lucide="bed-double" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-white text-base">Hôtels & Riads</h3>
+                        <p class="text-xs text-slate-400 mt-1 leading-relaxed">Sélection d'hébergements proches des stades avec annulation gratuite.</p>
+                    </div>
+                    <button onclick="openAffiliate('Hôtels & Riads', 'Booking / Expedia (Affiliation)')" class="mt-4 w-full py-2.5 rounded-xl bg-slate-800 hover:bg-emerald-500 hover:text-slate-950 text-slate-200 text-xs font-semibold transition">
+                        Voir les disponibilités
+                    </button>
+                </div>
+
+                <div class="bg-[#11192C] border border-slate-800 rounded-2xl p-5 flex flex-col justify-between hover:border-sky-500/40 transition">
+                    <div>
+                        <div class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center mb-3">
+                            <i data-lucide="plane-takeoff" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-white text-base">Vols & Trains</h3>
+                        <p class="text-xs text-slate-400 mt-1 leading-relaxed">Comparateur direct entre Madrid, Lisbonne, Casablanca et Tanger.</p>
+                    </div>
+                    <button onclick="openAffiliate('Vols & Trains', 'Skyscanner / Omio (Affiliation)')" class="mt-4 w-full py-2.5 rounded-xl bg-slate-800 hover:bg-sky-500 hover:text-slate-950 text-slate-200 text-xs font-semibold transition">
+                        Comparer les trajets
+                    </button>
+                </div>
+
+                <div class="bg-[#11192C] border border-slate-800 rounded-2xl p-5 flex flex-col justify-between hover:border-amber-400/40 transition">
+                    <div>
+                        <div class="w-10 h-10 rounded-xl bg-amber-400/15 text-amber-400 flex items-center justify-center mb-3">
+                            <i data-lucide="wifi" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-white text-base">Pass eSIM Multi-Pays</h3>
+                        <p class="text-xs text-slate-400 mt-1 leading-relaxed">Internet 5G instantané au Maroc, en Espagne et au Portugal sans hors-forfait.</p>
+                    </div>
+                    <button onclick="openAffiliate('Pass eSIM Multi-Pays', 'Airalo / Holafly (Affiliation)')" class="mt-4 w-full py-2.5 rounded-xl bg-slate-800 hover:bg-amber-400 hover:text-slate-950 text-slate-200 text-xs font-semibold transition">
+                        Activer un forfait eSIM
+                    </button>
+                </div>
+
+                <div class="bg-[#11192C] border border-slate-800 rounded-2xl p-5 flex flex-col justify-between hover:border-rose-500/40 transition">
+                    <div>
+                        <div class="w-10 h-10 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center mb-3">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-white text-base">Assurance Voyage</h3>
+                        <p class="text-xs text-slate-400 mt-1 leading-relaxed">Couverture médicale, bagages et retards de vol sur les deux continents.</p>
+                    </div>
+                    <button onclick="openAffiliate('Assurance Voyage', 'Chapka / AXA (Affiliation)')" class="mt-4 w-full py-2.5 rounded-xl bg-slate-800 hover:bg-rose-500 hover:text-slate-950 text-slate-200 text-xs font-semibold transition">
+                        Obtenir un devis
+                    </button>
+                </div>
+            </div>
+
+            <!-- Comparatif Gratuit vs Pass Supporter 2030 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Plan Gratuit -->
+                <div class="bg-[#11192C] border border-slate-800 rounded-3xl p-6 flex flex-col">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">Supporter Gratuit</h3>
+                        <span class="px-3 py-1 rounded-full bg-slate-800 text-slate-300 text-xs font-semibold">0 €</span>
+                    </div>
+                    <p class="text-sm text-slate-400 mb-5">L'essentiel pour découvrir les villes hôtes et préparer son voyage.</p>
+                    <ul class="space-y-3 text-sm text-slate-300 flex-1">
+                        <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Guide complet des 9 villes hôtes</li>
+                        <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> 5 requêtes Copilote IA / jour</li>
+                        <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Traducteur express (hors-ligne basique)</li>
+                        <li class="flex items-center gap-2.5 text-slate-500"><i data-lucide="x" class="w-4 h-4"></i> Alertes baisse de prix vols & hôtels</li>
+                        <li class="flex items-center gap-2.5 text-slate-500"><i data-lucide="x" class="w-4 h-4"></i> Itinéraires PDF multi-pays exportables</li>
+                    </ul>
+                    <button disabled class="mt-6 w-full py-3 rounded-2xl bg-slate-800 text-slate-400 text-sm font-semibold cursor-default">
+                        Plan actuel
+                    </button>
+                </div>
+
+                <!-- Plan Pass Supporter 2030 -->
+                <div class="relative bg-gradient-to-br from-[#162138] to-[#0F172A] border-2 border-amber-400/70 rounded-3xl p-6 flex flex-col shadow-2xl shadow-amber-900/10">
+                    <div class="absolute -top-3 right-6 px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-[11px] font-extrabold uppercase tracking-wider">
+                        Populaire
+                    </div>
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                            <i data-lucide="crown" class="w-5 h-5 text-amber-400"></i>
+                            Pass Supporter 2030
+                        </h3>
+                        <div class="text-right">
+                            <span class="text-2xl font-extrabold text-amber-400">14,99 €</span>
+                            <span class="block text-[10px] text-slate-400">Paiement unique</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-300 mb-5">Tout ce qu'il faut pour vivre la Coupe du Monde sur les deux continents sans imprévu.</p>
+                    <ul class="space-y-3 text-sm text-slate-200 flex-1">
+                        <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400"></i> <strong>Copilote IA illimité</strong> (itinéraires sur mesure)</li>
+                        <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400"></i> Traduction vocale & hors-ligne complète</li>
+                        <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400"></i> Alertes prix en temps réel (vols & riads)</li>
+                        <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400"></i> Remises exclusives eSIM (-15%) & partenaires</li>
+                        <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400"></i> Assistance logistique prioritaire 24/7</li>
+                    </ul>
+                    <button id="activate-pass-btn" onclick="activatePass()" class="mt-6 w-full py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-sm font-extrabold transition shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        Simuler l'activation du Pass
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- BARRE DE NAVIGATION MOBILE (BOTTOM NAV) -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0F172A]/95 backdrop-blur-lg border-t border-slate-800/90 px-1 py-2 flex justify-around items-center overflow-x-auto">
+        <button onclick="switchTab('chat')" data-tab="chat" class="nav-btn-mobile flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl text-emerald-400 transition shrink-0">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+            <span class="text-[9px] font-semibold">IA</span>
+        </button>
+        <button onclick="switchTab('cities')" data-tab="cities" class="nav-btn-mobile flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl text-slate-400 transition shrink-0">
+            <i data-lucide="map-pin" class="w-5 h-5"></i>
+            <span class="text-[9px] font-semibold">Villes</span>
+        </button>
+        <button onclick="switchTab('budget')" data-tab="budget" class="nav-btn-mobile flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl text-slate-400 transition shrink-0">
+            <i data-lucide="calculator" class="w-5 h-5"></i>
+            <span class="text-[9px] font-semibold">Budget</span>
+        </button>
+        <button onclick="switchTab('checklist')" data-tab="checklist" class="nav-btn-mobile flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl text-slate-400 transition shrink-0">
+            <i data-lucide="clipboard-check" class="w-5 h-5"></i>
+            <span class="text-[9px] font-semibold">Liste</span>
+        </button>
+        <button onclick="switchTab('schedule')" data-tab="schedule" class="nav-btn-mobile flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl text-slate-400 transition shrink-0">
+            <i data-lucide="calendar-days" class="w-5 h-5"></i>
+            <span class="text-[9px] font-semibold">Matchs</span>
+        </button>
+        <button onclick="switchTab('translate')" data-tab="translate" class="nav-btn-mobile flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl text-slate-400 transition shrink-0">
+            <i data-lucide="languages" class="w-5 h-5"></i>
+            <span class="text-[9px] font-semibold">Traduire</span>
+        </button>
+    </nav>
+
+    <!-- TOAST / MESSAGE BOX (sans alert()) -->
+    <div id="toast" class="fixed bottom-20 md:bottom-6 right-4 md:right-6 z-50 hidden transform transition-all duration-300">
+        <div class="bg-slate-900 border border-emerald-500/40 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 max-w-xs sm:max-w-sm">
+            <div class="w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                <i data-lucide="check" class="w-4 h-4"></i>
+            </div>
+            <p id="toast-text" class="text-xs sm:text-sm font-medium"></p>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // DONNÉES : VILLES HÔTES
+        // ============================================================
+        const CITIES = [
+            {
+                name: 'Casablanca',
+                country: 'Maroc',
+                flag: '🇲🇦',
+                status: 'Stade Majeur',
+                statusColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',
+                transport: 'Aéroport Mohammed V, TGV Al Boraq, Tramway',
+                vibe: 'Ambiance électrique, Corniche, Fan-Zones géantes.',
+                accent: 'from-red-600/30 to-emerald-600/20'
+            },
+            {
+                name: 'Marrakech',
+                country: 'Maroc',
+                flag: '🇲🇦',
+                status: 'Ville Hôte',
+                statusColor: 'bg-amber-400/20 text-amber-300 border-amber-400/30',
+                transport: 'Aéroport Menara, Train ONCF, Navettes stades',
+                vibe: 'Riads authentiques, place Jemaa el-Fna, soleil garanti.',
+                accent: 'from-red-600/30 to-amber-500/20'
+            },
+            {
+                name: 'Rabat',
+                country: 'Maroc',
+                flag: '🇲🇦',
+                status: 'Capitale',
+                statusColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',
+                transport: 'TGV Al Boraq, Tramway Rabat-Salé',
+                vibe: 'Moderne, sécurisée, front de mer et patrimoine historique.',
+                accent: 'from-emerald-600/30 to-red-600/20'
+            },
+            {
+                name: 'Tanger',
+                country: 'Maroc',
+                flag: '🇲🇦',
+                status: 'Porte Europe-Afrique',
+                statusColor: 'bg-sky-500/20 text-sky-300 border-sky-500/30',
+                transport: 'Ferry Tarifa/Algésiras (1h), TGV Al Boraq',
+                vibe: 'Idéal pour combiner matchs en Espagne et au Maroc.',
+                accent: 'from-sky-600/30 to-emerald-600/20'
+            },
+            {
+                name: 'Madrid',
+                country: 'Espagne',
+                flag: '🇪🇸',
+                status: 'Stade Majeur',
+                statusColor: 'bg-amber-400/20 text-amber-300 border-amber-400/30',
+                transport: 'Métro ultra-dense, AVE (TGV), Aéroport Barajas',
+                vibe: 'Tapas, ambiance nocturne, Bernabéu & Metropolitano.',
+                accent: 'from-red-600/30 to-amber-400/20'
+            },
+            {
+                name: 'Barcelone',
+                country: 'Espagne',
+                flag: '🇪🇸',
+                status: 'Stade Majeur',
+                statusColor: 'bg-amber-400/20 text-amber-300 border-amber-400/30',
+                transport: 'Métro, Renfe, Aéroport El Prat',
+                vibe: 'Plages, architecture Gaudí et ferveur footballistique.',
+                accent: 'from-blue-600/30 to-red-600/20'
+            },
+            {
+                name: 'Séville',
+                country: 'Espagne',
+                flag: '🇪🇸',
+                status: 'Ville Hôte',
+                statusColor: 'bg-rose-500/20 text-rose-300 border-rose-500/30',
+                transport: 'AVE depuis Madrid (2h30), Tram & Bus directs',
+                vibe: 'Proche de Tanger/Maroc, chaleur andalouse et convivialité.',
+                accent: 'from-amber-500/30 to-red-600/20'
+            },
+            {
+                name: 'Lisbonne',
+                country: 'Portugal',
+                flag: '🇵🇹',
+                status: 'Stade Majeur',
+                statusColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',
+                transport: 'Métro, Tramways, Aéroport Humberto Delgado',
+                vibe: 'Collines panoramiques, fado, gastronomie et accueil chaleureux.',
+                accent: 'from-emerald-600/30 to-red-600/20'
+            },
+            {
+                name: 'Porto',
+                country: 'Portugal',
+                flag: '🇵🇹',
+                status: 'Ville Hôte',
+                statusColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',
+                transport: 'Métro Andante, Train rapide vers Lisbonne (3h)',
+                vibe: 'Quartier de Ribeira, hospitalité unique, coût abordable.',
+                accent: 'from-emerald-700/30 to-amber-500/20'
+            }
+        ];
+
+        // ============================================================
+        // DONNÉES : TRADUCTEUR EXPRESS
+        // ============================================================
+        const PHRASES = {
+            es: {
+                stade: [
+                    { fr: "Où est l'entrée du stade ?", tr: "¿Dónde está la entrada del estadio?", ph: "Don-dé és-ta la én-tra-da dél és-ta-dyo" },
+                    { fr: "Voici mon billet.", tr: "Aquí está mi entrada.", ph: "A-ki és-ta mi én-tra-da" },
+                    { fr: "Où se trouve la fan-zone ?", tr: "¿Dónde está la zona de aficionados?", ph: "Don-dé és-ta la zo-na dé a-fi-syo-na-dos" },
+                    { fr: "À quelle heure commence le match ?", tr: "¿A qué hora empieza el partido?", ph: "A ké o-ra ém-pyé-za él par-ti-do" }
+                ],
+                transport: [
+                    { fr: "Combien coûte le taxi jusqu'au centre ?", tr: "¿Cuánto cuesta el taxi hasta el centro?", ph: "Kwan-to kwés-ta él tak-si as-ta él sén-tro" },
+                    { fr: "Où est la gare la plus proche ?", tr: "¿Dónde está la estación de tren más cercana?", ph: "Don-dé és-ta la és-ta-syon dé trén mas sér-ka-na" },
+                    { fr: "Un billet aller simple, s'il vous plaît.", tr: "Un billete de ida, por favor.", ph: "Oun bi-lyé-té dé i-da, por fa-vor" },
+                    { fr: "Pouvez-vous me déposer ici ?", tr: "¿Puede dejarme aquí?", ph: "Pwé-dé dé-khar-mé a-ki" }
+                ],
+                restaurant: [
+                    { fr: "Une table pour deux, s'il vous plaît.", tr: "Una mesa para dos, por favor.", ph: "Ou-na mé-sa pa-ra dos, por fa-vor" },
+                    { fr: "L'addition, s'il vous plaît.", tr: "La cuenta, por favor.", ph: "La kwén-ta, por fa-vor" },
+                    { fr: "Est-ce que c'est halal / végétarien ?", tr: "¿Es halal / vegetariano?", ph: "És a-lal / vé-khé-ta-rya-no" },
+                    { fr: "De l'eau fraîche, s'il vous plaît.", tr: "Agua fría, por favor.", ph: "A-gwa fri-a, por fa-vor" }
+                ],
+                urgences: [
+                    { fr: "J'ai besoin d'un médecin.", tr: "Necesito un médico.", ph: "Né-sé-si-to oun mé-di-ko" },
+                    { fr: "Appelez la police / une ambulance.", tr: "Llame a la policía / una ambulancia.", ph: "Ya-mé a la po-li-si-a / ou-na am-bou-lan-sya" },
+                    { fr: "J'ai perdu mon passeport.", tr: "He perdido mi pasaporte.", ph: "É pér-di-do mi pa-sa-por-té" },
+                    { fr: "Où est l'hôpital le plus proche ?", tr: "¿Dónde está el hospital más cercano?", ph: "Don-dé és-ta él os-pi-tal mas sér-ka-no" }
+                ]
+            },
+            pt: {
+                stade: [
+                    { fr: "Où est l'entrée du stade ?", tr: "Onde fica a entrada do estádio?", ph: "On-dé fi-ka a én-tra-da dou ésh-ta-dyou" },
+                    { fr: "Voici mon billet.", tr: "Aqui está o meu bilhete.", ph: "A-ki ésh-ta ou méou bi-lyé-té" },
+                    { fr: "Où se trouve la fan-zone ?", tr: "Onde fica a fan-zone?", ph: "On-dé fi-ka a fan-zone" },
+                    { fr: "À quelle heure commence le match ?", tr: "A que horas começa o jogo?", ph: "A ké o-rash kou-mé-sa ou jo-gou" }
+                ],
+                transport: [
+                    { fr: "Combien coûte le taxi jusqu'au centre ?", tr: "Quanto custa o táxi para o centro?", ph: "Kwan-tou koush-ta ou tak-si pa-ra ou sén-trou" },
+                    { fr: "Où est la gare la plus proche ?", tr: "Onde fica a estação mais próxima?", ph: "On-dé fi-ka a ésh-ta-sao maïsh pro-si-ma" },
+                    { fr: "Un billet aller simple, s'il vous plaît.", tr: "Um bilhete de ida, por favor.", ph: "Oum bi-lyé-té dé i-da, pour fa-vor" },
+                    { fr: "Pouvez-vous me déposer ici ?", tr: "Pode deixar-me aqui?", ph: "Po-dé déï-shar-mé a-ki" }
+                ],
+                restaurant: [
+                    { fr: "Une table pour deux, s'il vous plaît.", tr: "Uma mesa para dois, por favor.", ph: "Ou-ma mé-za pa-ra doïsh, pour fa-vor" },
+                    { fr: "L'addition, s'il vous plaît.", tr: "A conta, por favor.", ph: "A kon-ta, pour fa-vor" },
+                    { fr: "Est-ce que c'est halal / végétarien ?", tr: "É halal / vegetariano?", ph: "É a-lal / vé-jé-ta-rya-nou" },
+                    { fr: "De l'eau fraîche, s'il vous plaît.", tr: "Água fresca, por favor.", ph: "A-gwa frésh-ka, pour fa-vor" }
+                ],
+                urgences: [
+                    { fr: "J'ai besoin d'un médecin.", tr: "Preciso de um médico.", ph: "Pré-si-zou dé oum mé-di-kou" },
+                    { fr: "Appelez la police / une ambulance.", tr: "Chame a polícia / uma ambulância.", ph: "Sha-mé a pou-li-sya / ou-ma am-bou-lan-sya" },
+                    { fr: "J'ai perdu mon passeport.", tr: "Perdi o meu passaporte.", ph: "Pér-di ou méou pa-sa-por-té" },
+                    { fr: "Où est l'hôpital le plus proche ?", tr: "Onde fica o hospital mais próximo?", ph: "On-dé fi-ka ou osh-pi-tal maïsh pro-si-mou" }
+                ]
+            },
+            ma: {
+                stade: [
+                    { fr: "Où est l'entrée du stade ?", tr: "Fin kayn l'babe dyal stade?", ph: "Fin kayn l-bab dyal stade ?" },
+                    { fr: "Voici mon billet.", tr: "Ha hiya l'waraqa / l'billet dyali.", ph: "Ha hi-ya l-bi-yé dya-li" },
+                    { fr: "Où se trouve la fan-zone ?", tr: "Fin kayna la fan-zone?", ph: "Fin kay-na la fan-zone ?" },
+                    { fr: "À quelle heure commence le match ?", tr: "F'ash men saâ ghadi ybda l'match?", ph: "Fash men sa-a gha-di yeb-da l-match ?" }
+                ],
+                transport: [
+                    { fr: "Combien coûte le taxi jusqu'au centre ?", tr: "B'shhal taxi l'centre-ville?", ph: "B-shhal tak-si l-sen-ter vil ?" },
+                    { fr: "Où est la gare la plus proche ?", tr: "Fin kayna la gare l'qriba?", ph: "Fin kay-na la gar l-qri-ba ?" },
+                    { fr: "Déposez-moi ici, s'il vous plaît.", tr: "Hettini hna, afak.", ph: "Het-ti-ni hna, a-fak" },
+                    { fr: "Merci beaucoup !", tr: "Shokran bzaf!", ph: "Shok-ran b-zaf !" }
+                ],
+                restaurant: [
+                    { fr: "Une table pour deux, s'il vous plaît.", tr: "Tablâ l'jouj, afak.", ph: "Tab-la l-jouj, a-fak" },
+                    { fr: "L'addition, s'il vous plaît.", tr: "L'hsab, afak.", ph: "L-hsab, a-fak" },
+                    { fr: "De l'eau fraîche, s'il vous plaît.", tr: "L'ma bared, afak.", ph: "L-ma ba-red, a-fak" },
+                    { fr: "C'est délicieux !", tr: "Bnin bzaf!", ph: "Bnin b-zaf !" }
+                ],
+                urgences: [
+                    { fr: "J'ai besoin d'un médecin.", tr: "Khasni tbib.", ph: "Khas-ni t-bib" },
+                    { fr: "Appelez la police / une ambulance.", tr: "Ayt l'bolis / l'ambulance.", ph: "A-yet l-bo-lis / l-am-bu-lans" },
+                    { fr: "J'ai perdu mon passeport.", tr: "Msha liya l'passeport dyali.", ph: "Msha li-ya l-pas-por dya-li" },
+                    { fr: "Aidez-moi s'il vous plaît.", tr: "Awni afak.", ph: "Aw-ni a-fak" }
+                ]
+            },
+            en: {
+                stade: [
+                    { fr: "Où est l'entrée du stade ?", tr: "Where is the stadium entrance?", ph: "Wèr iz ze sté-di-oum én-trans" },
+                    { fr: "Voici mon billet.", tr: "Here is my ticket.", ph: "Hir iz maï ti-két" },
+                    { fr: "Où se trouve la fan-zone ?", tr: "Where is the fan zone?", ph: "Wèr iz ze fan zone" },
+                    { fr: "À quelle heure commence le match ?", tr: "What time does the match start?", ph: "Wat taïm doz ze match start" }
+                ],
+                transport: [
+                    { fr: "Combien coûte le taxi jusqu'au centre ?", tr: "How much is a taxi to the city center?", ph: "Haou motch iz e tak-si tou ze si-ti sén-ter" },
+                    { fr: "Où est la gare la plus proche ?", tr: "Where is the nearest train station?", ph: "Wèr iz ze ni-rést tréïn sté-cheun" },
+                    { fr: "Un billet aller simple, s'il vous plaît.", tr: "A one-way ticket, please.", ph: "E wan-wéï ti-két, pliz" },
+                    { fr: "Pouvez-vous me déposer ici ?", tr: "Can you drop me off here?", ph: "Kan you drop mi of hir" }
+                ],
+                restaurant: [
+                    { fr: "Une table pour deux, s'il vous plaît.", tr: "A table for two, please.", ph: "E té-beul for tou, pliz" },
+                    { fr: "L'addition, s'il vous plaît.", tr: "The bill, please.", ph: "Ze bil, pliz" },
+                    { fr: "Est-ce que c'est halal / végétarien ?", tr: "Is it halal / vegetarian?", ph: "Iz it ha-lal / vé-djé-té-rian" },
+                    { fr: "De l'eau fraîche, s'il vous plaît.", tr: "Cold water, please.", ph: "Kold wo-ter, pliz" }
+                ],
+                urgences: [
+                    { fr: "J'ai besoin d'un médecin.", tr: "I need a doctor.", ph: "Aï nid e dok-ter" },
+                    { fr: "Appelez la police / une ambulance.", tr: "Call the police / an ambulance.", ph: "Kol ze po-lis / an am-biou-lans" },
+                    { fr: "J'ai perdu mon passeport.", tr: "I lost my passport.", ph: "Aï lost maï pas-port" },
+                    { fr: "Où est l'hôpital le plus proche ?", tr: "Where is the nearest hospital?", ph: "Wèr iz ze ni-rést hos-pi-tal" }
+                ]
+            }
+        };
+
+        // ============================================================
+        // ÉTAT GLOBAL
+        // ============================================================
+        let currentLang = 'es';
+        let currentCat = 'stade';
+        let currentFilter = 'Tous';
+        let isPassActive = false;
+
+        // État des nouveaux modules
+        let currentComfort = 'standard';
+        let currentScheduleFilter = 'Tous';
+        let savedMatches = new Set();
+
+        const CHECKLIST_DATA = [
+            { id: 'passport', label: 'Passeport valide (min. 6 mois après le retour)', tag: 'Obligatoire' },
+            { id: 'esim', label: 'Activer une eSIM Multi-Pays (Maroc + Europe)', tag: 'Internet 5G' },
+            { id: 'currency', label: 'Prévoir du change EUR / MAD ou carte sans frais', tag: 'Argent' },
+            { id: 'insurance', label: 'Assurance voyage & couverture médicale', tag: 'Sécurité' },
+            { id: 'transfers', label: 'Réserver transferts aéroport / billets TGV Al Boraq & AVE', tag: 'Transport' },
+            { id: 'fanzone', label: 'Enregistrer ses billets & cartes Fan-Zone hors-ligne', tag: 'Matchs' },
+            { id: 'health', label: 'Copie numérique des papiers (passeport, hôtel, billets)', tag: 'Prudence' }
+        ];
+        let checkedItems = new Set(['passport', 'fanzone']);
+
+        const SCHEDULE_DATA = [
+            { id: 'm1', stage: 'Poules', date: '14 Juin 2030 • 20:00', country: 'Maroc', flag: '🇲🇦', city: 'Casablanca', venue: 'Grand Stade Hassan II', title: 'Match d’ouverture (Groupe A)', fanzone: 'Fan-Zone Corniche Ain Diab — Ambiance géante' },
+            { id: 'm2', stage: 'Poules', date: '15 Juin 2030 • 18:00', country: 'Espagne', flag: '🇪🇸', city: 'Madrid', venue: 'Santiago Bernabéu', title: 'Affiche de prestige (Groupe B)', fanzone: 'Fan-Zone Plaza de Cibeles' },
+            { id: 'm3', stage: 'Poules', date: '16 Juin 2030 • 21:00', country: 'Portugal', flag: '🇵🇹', city: 'Lisbonne', venue: 'Estádio da Luz', title: 'Choc ibérique (Groupe C)', fanzone: 'Fan-Zone Praça do Comércio' },
+            { id: 'm4', stage: 'Huitièmes', date: '26 Juin 2030 • 19:00', country: 'Maroc', flag: '🇲🇦', city: 'Tanger', venue: 'Grand Stade de Tanger', title: 'Huitième de finale #3', fanzone: 'Fan-Zone Baie de Tanger (vue détroit)' },
+            { id: 'm5', stage: 'Quarts', date: '02 Juillet 2030 • 21:00', country: 'Espagne', flag: '🇪🇸', city: 'Barcelone', venue: 'Spotify Camp Nou', title: 'Quart de finale #2', fanzone: 'Fan-Zone Plage de la Barceloneta' },
+            { id: 'm6', stage: 'Demi-finale', date: '09 Juillet 2030 • 21:00', country: 'Portugal', flag: '🇵🇹', city: 'Porto', venue: 'Estádio do Dragão', title: 'Demi-finale #1', fanzone: 'Fan-Zone Ribeira / Douro' }
+        ];
+
+        // ============================================================
+        // NAVIGATION PAR ONGLETS
+        // ============================================================
+        function switchTab(tabId) {
+            // Masquer tous les panneaux
+            document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
+            const activePanel = document.getElementById('tab-' + tabId);
+            if (activePanel) activePanel.classList.remove('hidden');
+
+            // Mettre à jour styles Desktop
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.tab === tabId) {
+                    btn.classList.add('tab-active');
+                    btn.classList.remove('text-slate-300');
+                } else {
+                    btn.classList.remove('tab-active');
+                    btn.classList.add('text-slate-300');
+                }
+            });
+
+            // Mettre à jour styles Mobile
+            document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
+                if (btn.dataset.tab === tabId) {
+                    btn.classList.add('text-emerald-400');
+                    btn.classList.remove('text-slate-400');
+                } else {
+                    btn.classList.remove('text-emerald-400');
+                    btn.classList.add('text-slate-400');
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ============================================================
+        // TOAST / NOTIFICATION
+        // ============================================================
+        let toastTimer = null;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastText = document.getElementById('toast-text');
+            toastText.textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3200);
+        }
+
+        function openAffiliate(title, partner) {
+            showToast(`Redirection simulée vers ${partner} (${title}).`);
+        }
+
+        // ============================================================
+        // COPILOTE IA (CHAT)
+        // ============================================================
+        function addMessage(sender, htmlContent) {
+            const container = document.getElementById('chat-messages');
+            const wrapper = document.createElement('div');
+            wrapper.className = sender === 'user'
+                ? 'flex justify-end animate-fade-in-up'
+                : 'flex justify-start animate-fade-in-up';
+
+            if (sender === 'user') {
+                wrapper.innerHTML = `
+                    <div class="max-w-[85%] md:max-w-[72%] bg-emerald-500 text-slate-950 font-medium text-sm px-4 py-3 rounded-2xl rounded-br-sm shadow-md">
+                        ${htmlContent}
+                    </div>
+                `;
+            } else {
+                wrapper.innerHTML = `
+                    <div class="flex items-start gap-2.5 max-w-[92%] md:max-w-[82%]">
+                        <div class="w-7 h-7 rounded-full bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center shrink-0 mt-1">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-slate-950"></i>
+                        </div>
+                        <div class="bg-slate-800/90 border border-slate-700/80 text-slate-100 text-sm px-4 py-3.5 rounded-2xl rounded-tl-sm leading-relaxed space-y-2.5 shadow-md">
+                            ${htmlContent}
+                        </div>
+                    </div>
+                `;
+            }
+            container.appendChild(wrapper);
+            container.scrollTop = container.scrollHeight;
+            lucide.createIcons();
+        }
+
+        function generateAIResponse(query) {
+            const q = query.toLowerCase();
+
+            if (q.includes('madrid') && q.includes('casablanca')) {
+                return `
+                    <p>Voici le meilleur itinéraire <strong>Madrid → Casablanca</strong> pour la Coupe du Monde 2030 :</p>
+                    <ul class="list-disc pl-4 space-y-1 text-slate-300 text-xs sm:text-sm">
+                        <li><strong>Option la plus rapide (Vol direct) :</strong> 1h40 de vol (Royal Air Maroc, Iberia). Comptez ~90€ à 180€ selon la période.</li>
+                        <li><strong>Option économique & aventure (Train + Ferry) :</strong> AVE Madrid → Tarifa/Algésiras, Ferry vers Tanger (1h), puis TGV Al Boraq jusqu'à Casablanca (2h10).</li>
+                        <li><strong>Hébergement conseillé :</strong> Quartier Maarif ou Gautier pour accéder rapidement aux Fan-Zones et au tramway.</li>
+                    </ul>
+                    <div class="flex flex-wrap gap-2 pt-2">
+                        <button onclick="openAffiliate('Vols Madrid-Casablanca', 'Skyscanner')" class="text-xs px-3 py-1.5 rounded-xl bg-sky-500/20 border border-sky-500/40 text-sky-300 hover:bg-sky-500 hover:text-slate-950 font-semibold transition">✈️ Comparer les vols</button>
+                        <button onclick="openAffiliate('Hôtels Casablanca', 'Booking')" class="text-xs px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500 hover:text-slate-950 font-semibold transition">🏨 Voir les hôtels</button>
+                        <button onclick="openAffiliate('eSIM Maroc+Europe', 'Airalo')" class="text-xs px-3 py-1.5 rounded-xl bg-amber-400/20 border border-amber-400/40 text-amber-300 hover:bg-amber-400 hover:text-slate-950 font-semibold transition">📶 Réserver un eSIM</button>
+                    </div>
+                `;
+            }
+
+            if (q.includes('lisbonne') || q.includes('lisboa')) {
+                return `
+                    <p>Pour dormir près des stades à <strong>Lisbonne</strong> (Estádio da Luz / José Alvalade) :</p>
+                    <ul class="list-disc pl-4 space-y-1 text-slate-300 text-xs sm:text-sm">
+                        <li><strong>Quartier Campo Grande / Benfica :</strong> Accès à pied aux stades, idéal pour éviter les bouchons après le match.</li>
+                        <li><strong>Quartier Baixa / Rossio :</strong> Plus central pour l'ambiance supporter et les restaurants, à 20 min en métro direct.</li>
+                        <li><strong>Astuce budget :</strong> Réservez dès l'annonce des calendriers avec annulation gratuite.</li>
+                    </ul>
+                    <div class="flex flex-wrap gap-2 pt-2">
+                        <button onclick="openAffiliate('Hôtels Lisbonne', 'Booking')" class="text-xs px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500 hover:text-slate-950 font-semibold transition">🏨 Voir les hôtels à Lisbonne</button>
+                        <button onclick="openAffiliate('Pass Métro & Vols', 'Omio')" class="text-xs px-3 py-1.5 rounded-xl bg-sky-500/20 border border-sky-500/40 text-sky-300 hover:bg-sky-500 hover:text-slate-950 font-semibold transition">✈️ Comparer les vols</button>
+                    </div>
+                `;
+            }
+
+            if (q.includes('budget')) {
+                return `
+                    <p>Voici une estimation réaliste pour <strong>5 jours</strong> (hors billets de match) :</p>
+                    <ul class="list-disc pl-4 space-y-1 text-slate-300 text-xs sm:text-sm">
+                        <li><strong>🇲🇦 Maroc :</strong> ~450€ – 700€ (hébergement confortable, repas locaux abordables, TGV Al Boraq très accessible).</li>
+                        <li><strong>🇵🇹 Portugal :</strong> ~650€ – 950€ (bon rapport qualité/prix sur la restauration et les transports).</li>
+                        <li><strong>🇪🇸 Espagne :</strong> ~800€ – 1 200€ (plus élevé à Madrid et Barcelone durant les jours de match).</li>
+                    </ul>
+                    <div class="flex flex-wrap gap-2 pt-2">
+                        <button onclick="switchTab('offers')" class="text-xs px-3 py-1.5 rounded-xl bg-amber-400/20 border border-amber-400/40 text-amber-300 hover:bg-amber-400 hover:text-slate-950 font-semibold transition">👑 Activer les alertes prix (Pass 2030)</button>
+                    </div>
+                `;
+            }
+
+            if (q.includes('esim') || q.includes('internet') || q.includes('forfait')) {
+                return `
+                    <p>Attention au hors-forfait entre l'<strong>Europe (Espagne/Portugal)</strong> et le <strong>Maroc</strong> !</p>
+                    <p class="text-xs sm:text-sm text-slate-300">La plupart des opérateurs européens ne couvrent pas le Maroc en roaming gratuit. Je vous recommande une <strong>eSIM Multi-Pays (Maghreb + Europe)</strong> : 10 Go valables 30 jours pour environ 19€ à 25€, activables avant le départ.</p>
+                    <div class="flex flex-wrap gap-2 pt-2">
+                        <button onclick="openAffiliate('eSIM Multi-Pays', 'Airalo / Holafly')" class="text-xs px-3 py-1.5 rounded-xl bg-amber-400/20 border border-amber-400/40 text-amber-300 hover:bg-amber-400 hover:text-slate-950 font-semibold transition">📶 Réserver un eSIM</button>
+                    </div>
+                `;
+            }
+
+            return `
+                <p>Excellente question sur <strong>"${query}"</strong> ! Voici ma recommandation rapide :</p>
+                <p class="text-xs sm:text-sm text-slate-300">Pour optimiser votre parcours entre le Maroc, l'Espagne et le Portugal, privilégiez les liaisons rapides (AVE en Espagne, TGV Al Boraq au Maroc et vols low-cost entre la péninsule ibérique et Casablanca/Marrakech). Pensez à vérifier vos options d'hébergement avec annulation gratuite.</p>
+                <div class="flex flex-wrap gap-2 pt-2">
+                    <button onclick="openAffiliate('Hôtels', 'Booking')" class="text-xs px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500 hover:text-slate-950 font-semibold transition">🏨 Voir les hôtels</button>
+                    <button onclick="openAffiliate('Vols & Trains', 'Skyscanner / Omio')" class="text-xs px-3 py-1.5 rounded-xl bg-sky-500/20 border border-sky-500/40 text-sky-300 hover:bg-sky-500 hover:text-slate-950 font-semibold transition">✈️ Comparer les vols</button>
+                    <button onclick="openAffiliate('eSIM', 'Airalo')" class="text-xs px-3 py-1.5 rounded-xl bg-amber-400/20 border border-amber-400/40 text-amber-300 hover:bg-amber-400 hover:text-slate-950 font-semibold transition">📶 Réserver un eSIM</button>
+                </div>
+            `;
+        }
+
+        function handleChatSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('chat-input');
+            const text = input.value.trim();
+            if (!text) return;
+            input.value = '';
+            sendQuickPrompt(text);
+        }
+
+        function sendQuickPrompt(text) {
+            addMessage('user', text);
+            setTimeout(() => {
+                addMessage('ai', generateAIResponse(text));
+            }, 450);
+        }
+
+        function resetChat() {
+            const container = document.getElementById('chat-messages');
+            container.innerHTML = '';
+            addMessage('ai', `
+                <p>Salam / Hola / Olá ! 👋 Je suis <strong>YallaVamos IA</strong>, votre copilote pour la Coupe du Monde 2030.</p>
+                <p class="text-xs sm:text-sm text-slate-300">Cliquez sur une suggestion ci-dessous ou posez-moi une question sur un trajet entre le <strong>Maroc, l'Espagne et le Portugal</strong>, un hôtel près d'un stade ou votre budget.</p>
+            `);
+        }
+
+        // ============================================================
+        // VILLES HÔTES
+        // ============================================================
+        function renderCities() {
+            const grid = document.getElementById('cities-grid');
+            const filtered = currentFilter === 'Tous'
+                ? CITIES
+                : CITIES.filter(c => c.country === currentFilter);
+
+            grid.innerHTML = filtered.map(city => `
+                <article class="bg-[#11192C] border border-slate-800/90 rounded-3xl overflow-hidden flex flex-col hover:border-slate-600 transition group">
+                    <div class="h-24 bg-gradient-to-br ${city.accent} p-4 flex items-start justify-between border-b border-slate-800/60">
+                        <div>
+                            <span class="text-2xl">${city.flag}</span>
+                            <h3 class="text-lg font-extrabold text-white mt-1">${city.name}</h3>
+                        </div>
+                        <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full border ${city.statusColor}">
+                            ${city.status}
+                        </span>
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col justify-between space-y-4">
+                        <div class="space-y-2 text-xs text-slate-300">
+                            <p><span class="text-slate-500 font-semibold uppercase text-[10px] block mb-0.5">Transport</span> ${city.transport}</p>
+                            <p><span class="text-slate-500 font-semibold uppercase text-[10px] block mb-0.5">Ambiance</span> ${city.vibe}</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 pt-2">
+                            <button onclick="planCityWithAI('${city.name}')" class="py-2 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500 text-emerald-300 hover:text-slate-950 border border-emerald-500/30 text-xs font-semibold transition">
+                                Planifier avec l'IA
+                            </button>
+                            <button onclick="openAffiliate('Hôtels à ${city.name}', 'Booking')" class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition">
+                                Voir les hôtels
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function filterCities(country) {
+            currentFilter = country;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.country === country) {
+                    btn.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-500 text-slate-950 transition';
+                } else {
+                    btn.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition';
+                }
+            });
+            renderCities();
+        }
+
+        function planCityWithAI(cityName) {
+            switchTab('chat');
+            sendQuickPrompt(`Où dormir et comment se déplacer à ${cityName} pendant la Coupe du Monde ?`);
+        }
+
+        // ============================================================
+        // TRADUCTEUR EXPRESS
+        // ============================================================
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                if (btn.dataset.lang === lang) {
+                    btn.className = 'lang-btn p-3 rounded-2xl border border-amber-400/50 bg-amber-400/10 text-amber-300 text-sm font-semibold flex items-center justify-center gap-2 transition';
+                } else {
+                    btn.className = 'lang-btn p-3 rounded-2xl border border-slate-700 bg-slate-800/70 text-slate-300 text-sm font-semibold flex items-center justify-center gap-2 hover:bg-slate-800 transition';
+                }
+            });
+            renderPhrases();
+        }
+
+        function setCategory(cat) {
+            currentCat = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = 'cat-btn px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-500 text-slate-950 transition';
+                } else {
+                    btn.className = 'cat-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 transition';
+                }
+            });
+            renderPhrases();
+        }
+
+        function copyPhrase(text) {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast('Phrase copiée dans le presse-papiers !');
+        }
+
+        function renderPhrases() {
+            const list = document.getElementById('phrases-list');
+            const items = PHRASES[currentLang][currentCat] || [];
+
+            list.innerHTML = items.map(item => `
+                <div class="bg-[#11192C] border border-slate-800 rounded-2xl p-4 flex flex-col justify-between gap-3 hover:border-slate-700 transition">
+                    <div>
+                        <p class="text-xs text-slate-400 mb-1">${item.fr}</p>
+                        <p class="text-base font-bold text-white">${item.tr}</p>
+                        <p class="text-xs text-emerald-400 mt-1 italic">/${item.ph}/</p>
+                    </div>
+                    <button onclick="copyPhrase('${item.tr.replace(/'/g, "\\'")}')" class="self-start px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-emerald-500 hover:text-slate-950 text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                        Copier
+                    </button>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // ============================================================
+        // PASS SUPPORTER 2030 (SIMULATION)
+        // ============================================================
+        function activatePass() {
+            if (isPassActive) {
+                showToast('Le Pass Supporter 2030 est déjà actif sur cette démo !');
+                return;
+            }
+            isPassActive = true;
+
+            const btn = document.getElementById('activate-pass-btn');
+            btn.className = 'mt-6 w-full py-3.5 rounded-2xl bg-emerald-500 text-slate-950 text-sm font-extrabold flex items-center justify-center gap-2 cursor-default';
+            btn.innerHTML = '<i data-lucide="check-circle" class="w-4 h-4"></i> Pass Supporter 2030 Actif (Démo)';
+
+            const sidebarCard = document.getElementById('sidebar-pass-card');
+            if (sidebarCard) {
+                sidebarCard.innerHTML = `
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Pass 2030 Actif</span>
+                        <i data-lucide="crown" class="w-4 h-4 text-amber-400"></i>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">Itinéraires IA illimités, alertes prix et remises eSIM débloqués.</p>
+                `;
+            }
+
+            const mobileBadge = document.getElementById('mobile-pass-badge');
+            if (mobileBadge) {
+                mobileBadge.className = 'px-3 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-xs font-semibold flex items-center gap-1.5';
+                mobileBadge.innerHTML = '<i data-lucide="check" class="w-3.5 h-3.5"></i><span>Actif</span>';
+            }
+
+            lucide.createIcons();
+            showToast('Félicitations ! Pass Supporter 2030 activé en mode simulation.');
+        }
+
+        // ============================================================
+        // SIMULATEUR BUDGET TRI-PAYS
+        // ============================================================
+        function setComfort(level) {
+            currentComfort = level;
+            document.querySelectorAll('.comfort-btn').forEach(btn => {
+                if (btn.dataset.comfort === level) {
+                    btn.className = 'comfort-btn p-3 rounded-2xl border border-emerald-500/50 bg-emerald-500/15 text-emerald-300 text-xs sm:text-sm font-semibold transition';
+                } else {
+                    btn.className = 'comfort-btn p-3 rounded-2xl border border-slate-700 bg-slate-800/70 text-slate-300 text-xs sm:text-sm font-semibold transition';
+                }
+            });
+            calculateBudget();
+        }
+
+        function calculateBudget() {
+            const days = parseInt(document.getElementById('budget-days').value, 10);
+            const travelers = parseInt(document.getElementById('budget-travelers').value, 10);
+            document.getElementById('budget-days-label').textContent = `${days} jours`;
+            document.getElementById('budget-travelers-label').textContent = `${travelers} pers.`;
+
+            const ma = document.getElementById('country-ma').checked;
+            const es = document.getElementById('country-es').checked;
+            const pt = document.getElementById('country-pt').checked;
+
+            const selectedCountries = [ma && 'ma', es && 'es', pt && 'pt'].filter(Boolean);
+            const count = selectedCountries.length || 1;
+
+            // Coefficient coût selon pays
+            const weights = { ma: 0.78, pt: 1.0, es: 1.25 };
+            const avgWeight = selectedCountries.length
+                ? selectedCountries.reduce((acc, c) => acc + weights[c], 0) / selectedCountries.length
+                : 1.0;
+
+            // Base journalière par personne selon confort
+            const dailyBase = {
+                routard: { hotel: 38, food: 22, local: 12, activities: 18 },
+                standard: { hotel: 85, food: 42, local: 22, activities: 35 },
+                confort: { hotel: 180, food: 80, local: 45, activities: 75 }
+            }[currentComfort];
+
+            const flightsPerPerson = (140 + (count - 1) * 95) * (currentComfort === 'confort' ? 1.4 : currentComfort === 'routard' ? 0.8 : 1);
+            const hotelTotal = Math.round(dailyBase.hotel * avgWeight * days * travelers);
+            const foodTotal = Math.round(dailyBase.food * avgWeight * days * travelers);
+            const localTotal = Math.round(dailyBase.local * avgWeight * days * travelers + (22 * travelers)); // inclut eSIM
+            const activitiesTotal = Math.round(dailyBase.activities * days * travelers);
+            const flightsTotal = Math.round(flightsPerPerson * travelers);
+
+            const grandTotal = flightsTotal + hotelTotal + foodTotal + localTotal + activitiesTotal;
+            const perPerson = Math.round(grandTotal / travelers);
+
+            document.getElementById('budget-total').textContent = `${grandTotal.toLocaleString('fr-FR')} €`;
+            document.getElementById('budget-per-person').textContent = `(${perPerson.toLocaleString('fr-FR')} € / pers.)`;
+
+            const rows = [
+                { label: 'Vols / Trains inter-pays', val: flightsTotal, color: 'text-sky-400', icon: 'plane' },
+                { label: 'Hébergement (hôtels / riads)', val: hotelTotal, color: 'text-emerald-400', icon: 'bed-double' },
+                { label: 'Repas & Fan-Zones', val: foodTotal, color: 'text-amber-400', icon: 'utensils' },
+                { label: 'Transports locaux & eSIM', val: localTotal, color: 'text-indigo-400', icon: 'wifi' },
+                { label: 'Billets & Activités', val: activitiesTotal, color: 'text-rose-400', icon: 'ticket' }
+            ];
+
+            document.getElementById('budget-breakdown').innerHTML = rows.map(r => `
+                <div class="flex items-center justify-between py-2 border-b border-slate-800/80 last:border-0">
+                    <span class="flex items-center gap-2 text-slate-300 text-xs sm:text-sm">
+                        <i data-lucide="${r.icon}" class="w-4 h-4 ${r.color}"></i>
+                        ${r.label}
+                    </span>
+                    <span class="font-bold text-white text-xs sm:text-sm">${r.val.toLocaleString('fr-FR')} €</span>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // ============================================================
+        // CHECKLIST PRATIQUE & CONVERTISSEUR EUR <-> MAD
+        // ============================================================
+        function renderChecklist() {
+            const container = document.getElementById('checklist-items');
+            container.innerHTML = CHECKLIST_DATA.map(item => {
+                const isDone = checkedItems.has(item.id);
+                return `
+                    <label class="flex items-center justify-between gap-3 p-3.5 rounded-2xl border ${isDone ? 'border-emerald-500/40 bg-emerald-500/10' : 'border-slate-800 bg-slate-900/60'} cursor-pointer transition">
+                        <div class="flex items-center gap-3">
+                            <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleCheckItem('${item.id}')" class="w-4 h-4 accent-emerald-500 rounded shrink-0" />
+                            <span class="text-xs sm:text-sm ${isDone ? 'line-through text-slate-400' : 'text-slate-100 font-medium'}">${item.label}</span>
+                        </div>
+                        <span class="shrink-0 text-[10px] font-semibold px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">${item.tag}</span>
+                    </label>
+                `;
+            }).join('');
+
+            const doneCount = checkedItems.size;
+            const total = CHECKLIST_DATA.length;
+            const pct = Math.round((doneCount / total) * 100);
+            document.getElementById('checklist-progress-text').textContent = `${doneCount} / ${total} validés`;
+            document.getElementById('checklist-progress-bar').style.width = `${pct}%`;
+        }
+
+        function toggleCheckItem(id) {
+            if (checkedItems.has(id)) checkedItems.delete(id);
+            else checkedItems.add(id);
+            renderChecklist();
+        }
+
+        function convertCurrency(source) {
+            const rate = 10.80;
+            const eurInput = document.getElementById('conv-eur');
+            const madInput = document.getElementById('conv-mad');
+            if (source === 'eur') {
+                const val = parseFloat(eurInput.value) || 0;
+                madInput.value = (val * rate).toFixed(0);
+            } else {
+                const val = parseFloat(madInput.value) || 0;
+                eurInput.value = (val / rate).toFixed(2);
+            }
+        }
+
+        // ============================================================
+        // CALENDRIER MATCHS & FAN-ZONES
+        // ============================================================
+        function filterSchedule(country) {
+            currentScheduleFilter = country;
+            document.querySelectorAll('.sfilter-btn').forEach(btn => {
+                if (btn.dataset.sfilter === country) {
+                    btn.className = 'sfilter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-500 text-slate-950 transition';
+                } else {
+                    btn.className = 'sfilter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 transition';
+                }
+            });
+            renderSchedule();
+        }
+
+        function toggleSavedMatch(id) {
+            if (savedMatches.has(id)) {
+                savedMatches.delete(id);
+                showToast('Retiré de votre itinéraire.');
+            } else {
+                savedMatches.add(id);
+                showToast('Ajouté à votre itinéraire 2030 !');
+            }
+            updateItineraryBadges();
+            renderSchedule();
+        }
+
+        function updateItineraryBadges() {
+            const count = savedMatches.size;
+            const sidebarBadge = document.getElementById('sidebar-itinerary-badge');
+            if (sidebarBadge) {
+                sidebarBadge.textContent = count;
+                sidebarBadge.classList.toggle('hidden', count === 0);
+            }
+            const mobileCount = document.getElementById('mobile-itinerary-count');
+            if (mobileCount) mobileCount.textContent = count;
+        }
+
+        function renderSchedule() {
+            const grid = document.getElementById('schedule-grid');
+            const filtered = currentScheduleFilter === 'Tous'
+                ? SCHEDULE_DATA
+                : SCHEDULE_DATA.filter(m => m.country === currentScheduleFilter);
+
+            grid.innerHTML = filtered.map(m => {
+                const isSaved = savedMatches.has(m.id);
+                return `
+                    <article class="bg-[#11192C] border ${isSaved ? 'border-emerald-500/50' : 'border-slate-800'} rounded-3xl p-5 flex flex-col justify-between gap-4 transition">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">${m.stage}</span>
+                                <span class="text-xs text-slate-400">${m.date}</span>
+                            </div>
+                            <h3 class="text-base font-extrabold text-white">${m.flag} ${m.title}</h3>
+                            <p class="text-xs text-slate-300 mt-1 flex items-center gap-1.5">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-emerald-400"></i>
+                                ${m.city} — ${m.venue}
+                            </p>
+                            <p class="text-xs text-slate-400 mt-2 bg-slate-900/70 border border-slate-800 rounded-xl px-3 py-2">
+                                🎉 ${m.fanzone}
+                            </p>
+                        </div>
+                        <button onclick="toggleSavedMatch('${m.id}')" class="w-full py-2.5 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 ${isSaved ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 hover:bg-emerald-500 hover:text-slate-950 text-slate-200 border border-slate-700'}">
+                            <i data-lucide="${isSaved ? 'check' : 'bookmark-plus'}" class="w-4 h-4"></i>
+                            ${isSaved ? 'Dans mon itinéraire' : 'Ajouter à mon itinéraire'}
+                        </button>
+                    </article>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        // ============================================================
+        // INITIALISATION
+        // ============================================================
+        window.onload = function () {
+            lucide.createIcons();
+            switchTab('chat');
+            resetChat();
+            renderCities();
+            renderPhrases();
+            calculateBudget();
+            renderChecklist();
+            renderSchedule();
+            updateItineraryBadges();
+        };
+    </script>
+</body>
+</html>
