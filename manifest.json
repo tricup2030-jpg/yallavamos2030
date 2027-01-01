@@ -1,0 +1,23 @@
+{
+  "name": "YallaVamos 2030",
+  "short_name": "YallaVamos 2030",
+  "description": "Assistant voyage IA pour la Coupe du Monde 2030 (Maroc, Espagne, Portugal)",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
